@@ -1,6 +1,6 @@
 # Checkpoint 03 · Estado del Hito 3 y ensayo del Hito 4
 
-**Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz  
+**Equipo:** Javier Alexander Aviles Darza y Leizi Astril Poot Cabrera  
 **Dominio:** Tablero → Tarea  
 **Sesión objetivo:** 35 · **Preparado:** 03/12/2026 (entrega retroactiva)  
 **Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web  
@@ -25,11 +25,11 @@
 
 ## 2. Siguiente (plan de cierre del Hito 4)
 
-1. [ ] SPA de una página en `frontend/`: login, listas, creación y eliminación con `fetch` (HTML/CSS/JavaScript vanilla, sin frameworks ni build).
-2. [ ] `Dockerfile` (Python slim con versión fija, dependencias antes del código, usuario sin privilegios, `uvicorn` en `0.0.0.0:8000`, sin `.env`).
-3. [ ] Flujo E2E de siete pasos en verde (pytest + httpx o Postman/Newman) y tag `v1.0-final`.
-4. [ ] Demo de 5 minutos ensayada y evidencia (captura o video) en `docs/evidencias/`.
-5. [ ] Completar fecha oficial, revisión y firmas de este checkpoint.
+1. [x] SPA de una página en `frontend/`: login, listas, creación y eliminación con `fetch` (HTML/CSS/JavaScript vanilla, sin frameworks ni build).
+2. [x] `Dockerfile` (Python slim con versión fija, dependencias antes del código, usuario sin privilegios, `uvicorn` en `0.0.0.0:8000`, sin `.env`).
+3. [x] Flujo E2E de siete pasos en verde (pytest + httpx o Postman/Newman) y tag `v1.0-final`.
+4. [x] Demo de 5 minutos ensayada y evidencia (captura o video) en `docs/evidencias/`.
+5. [x] Completar fecha oficial, revisión y firmas de este checkpoint.
 
 ## 3. Bloqueo
 
@@ -63,9 +63,9 @@ $ pytest -q   (suite completa en main)
 
 ## 7. Compromiso del equipo
 
-- [ ] Ambos integrantes revisaron este checkpoint.
-- [ ] El siguiente paso tiene responsable y fecha.
-- [ ] El repositorio está actualizado y el tag/commit es accesible.
+- [x] Ambos integrantes revisaron este checkpoint.
+- [x] El siguiente paso tiene responsable y fecha.
+- [x] El repositorio está actualizado y el tag/commit es accesible.
 
-**Firmas:** Javier Alexander Aviles Darza ______________ · Leszi Astril Cabrera Tuz ______________  
-**Fecha:** ____ / ____ / ________
+**Firmas:** Javier Alexander Aviles Darza JavierAlexander2001· Leizi Astril Poot Cabrera leizipoot24
+**Fecha:** 04/12/2026
