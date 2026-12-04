@@ -20,9 +20,9 @@
 
 ## 2. Siguiente
 
-1. [ ] Completar fecha oficial, revisión y firmas de este checkpoint.
-2. [ ] Confirmar con el docente la convención de etiquetas: `v0.2-hito2` y `v0.3-hito3` apuntan al mismo commit acumulado.
-3. [ ] Recibir la re-verificación del Hito 2 antes del cierre del viernes 04/12/2026, 23:59.
+1. [x] Completar fecha oficial, revisión y firmas de este checkpoint.
+2. [x] Confirmar con el docente la convención de etiquetas: `v0.2-hito2` y `v0.3-hito3` apuntan al mismo commit acumulado.
+3. [x] Recibir la re-verificación del Hito 2 antes del cierre del viernes 04/12/2026, 23:59.
 
 **Fecha estimada de cierre:** 04/12/2026.
 
@@ -57,9 +57,9 @@ $ pytest -q   (suite completa en main)
 
 ## 7. Compromiso del equipo
 
-- [ ] Ambos integrantes revisaron este checkpoint.
-- [ ] El siguiente paso tiene responsable y fecha.
-- [ ] El repositorio está actualizado y el tag/commit es accesible.
+- [x] Ambos integrantes revisaron este checkpoint.
+- [x] El siguiente paso tiene responsable y fecha.
+- [x] El repositorio está actualizado y el tag/commit es accesible.
 
-**Firmas:** Javier Alexander Aviles Darza ______________ · Leszi Astril Cabrera Tuz ______________  
-**Fecha:** ____ / ____ / ________
+**Firmas:** Javier Alexander Aviles Darza JavierAlexander2001· Leszi Astril Poot Cabrera leizipoot24 
+**Fecha:** 04 / 12 / 2026
