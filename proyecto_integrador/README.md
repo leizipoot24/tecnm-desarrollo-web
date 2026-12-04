@@ -12,7 +12,7 @@ API REST para que cada usuario organice sus tableros y tareas. Un administrador 
 - Tablero: nombre (1–80 caracteres), descripción (máximo 500) y propietario.
 - Tarea: título (1–120), estado `pendiente`, `en_progreso` o `hecha`, prioridad `baja`, `media` o `alta`, y fecha límite opcional.
 - Un tablero contiene muchas tareas. Solo el propietario o un administrador accede a ellas.
-- No incluye SPA, despliegue ni Docker: corresponden al Hito 4.
+- Incluye SPA en `frontend/`, Dockerfile y flujo E2E (Hito 4).
 
 ## Stack
 
@@ -35,7 +35,29 @@ alembic upgrade head
 uvicorn src.main:app --reload --port 8000
 ```
 
-Documentación: <http://127.0.0.1:8000/docs>. Estado: <http://127.0.0.1:8000/health>.
+Documentación: <http://127.0.0.1:8000/docs>. Estado: <http://127.0.0.1:8000/health>. SPA: <http://127.0.0.1:8000/>.
+
+> **Importante:** si la base está vacía, ejecuta `alembic upgrade head` antes de arrancar; si no, la API responde `500 no such table`.
+
+## SPA (Hito 4)
+
+En `frontend/` vive una página única en HTML, CSS y JavaScript vanilla (sin frameworks ni herramientas de build) que consume la API con `fetch`:
+
+- Formulario de **login** y **registro**.
+- Lista y creación de **tableros** (registros principales), con búsqueda por nombre.
+- Lista y creación de **tareas** (hijos) del tablero seleccionado.
+- **Eliminar** tarea con confirmación; la lista se actualiza sin recargar la página.
+- Errores **401** (vuelve al login), **403**, **422**, **409** y de red visibles en un aviso.
+- El token se guarda en `sessionStorage` (se borra al cerrar el navegador), no en `localStorage`.
+
+## Docker
+
+```powershell
+docker build -t proyecto .
+docker run --rm -p 8000:8000 --env-file .env proyecto
+```
+
+Luego abre <http://127.0.0.1:8000/>. La imagen usa `python:3.11-slim` fijo, instala dependencias antes de copiar el código, corre como usuario `appuser` (no root) y **no incluye `.env`** (excluido en `.dockerignore`).
 
 ## Rutas
 
@@ -65,7 +87,21 @@ Para poblar datos de demo de forma explícita, define `SEED_ADMIN_USER` y `SEED_
 | 3 | SQLite, migración, transacciones y controles OWASP | `v0.3-hito3` |
 | 4 | SPA, Docker y demo | `v1.0-final` |
 
-El código evoluciona hasta el Hito 3. Consulta [la guía](GUIA.md), [la propuesta](docs/00-propuesta.md), [las decisiones](docs/decisiones.md), los [checkpoints 1](docs/checkpoint-01.md), [2](docs/checkpoint-02.md) y [3](docs/checkpoint-03.md), y los requisitos en `docs/hito-*.md`.
+El código evoluciona hasta el **Hito 4**. Consulta [la guía](GUIA.md), [la propuesta](docs/00-propuesta.md), [las decisiones](docs/decisiones.md), los [checkpoints 1](docs/checkpoint-01.md), [2](docs/checkpoint-02.md) y [3](docs/checkpoint-03.md), y los requisitos en `docs/hito-*.md`.
+
+## Flujo E2E (Hito 4)
+
+| # | Paso | Resultado esperado |
+| :---: | :--- | :--- |
+| 1 | Registro | 201 y usuario creado |
+| 2 | Login | 200 y token |
+| 3 | Crear principal | 201 |
+| 4 | Crear hijo y listar | 201 y 200 con el hijo |
+| 5 | Eliminar hijo | 204 y lista sin el hijo |
+| 6 | Acceso sin token | 401 |
+| 7 | Acceso a recurso ajeno | 403 |
+
+Estos 7 pasos están automatizados en `tests/test_hito4.py` y se ejecutan con `pytest -q`.
 
 ## Pruebas
 
@@ -73,7 +109,7 @@ El código evoluciona hasta el Hito 3. Consulta [la guía](GUIA.md), [la propues
 pytest -q
 ```
 
-Las suites por hito incluyen 8 casos de contrato, 10 de autenticación/autorización y 12 de persistencia/seguridad.
+**33 pruebas:** 8 de contrato (Hito 1), 10 de autenticación/autorización (Hito 2), 12 de persistencia/seguridad (Hito 3) y 3 del Hito 4 (flujo E2E + SPA).
 
 ## Equipo y autoría
 
@@ -81,13 +117,14 @@ Ambos integrantes deben comprender, ejecutar y revisar el código. Las consultas
 
 ## Estado de revisión
 
-Actualizado el 3 de diciembre de 2026:
+Actualizado el 4 de diciembre de 2026:
 
-- **Código:** los hitos 1–3 están en `main` desde las 14:42 de ese día (commit `d0397d6`). `src/` contiene la aplicación completa (`main.py`, `routers/`, `services/`, `repositories/`, `models/`, `schemas/`, `core/`).
-- **Pruebas:** verificadas en un clon limpio el 03/12/2026 → `pytest -q` = **30 aprobadas** (8 del Hito 1, 10 del Hito 2, 12 del Hito 3). El snapshot del tag `v0.1-hito1` también se ejecutó por separado: **8 aprobadas**. `/health`, `/docs` y `/openapi.json` responden 200 (7 rutas documentadas).
-- **Migración:** `alembic upgrade head` y `alembic downgrade base` terminaron con código 0 el 03/12/2026.
-- **Etiquetas:** existen `v0.1-hito1`, `v0.2-hito2` y `v0.3-hito3`; `v0.2` y `v0.3` apuntan al mismo commit acumulado (`29d6831`) y `v0.1` está en una línea histórica anterior — pendiente de confirmación del docente.
-- **Checkpoints:** `docs/checkpoint-01.md`, `checkpoint-02.md` y `checkpoint-03.md` completados el 03/12/2026 con evidencia reproducible; faltan fecha oficial, revisión y firmas del equipo.
-- **Pendientes:** correo de Javier en `docs/equipo.md`, firmas de los checkpoints y evidencia de demo del Hito 4 (SPA, Docker y E2E aún no construidos).
+- **Código:** los hitos 1–4 están en `main`. `src/` contiene la aplicación completa y `frontend/` la SPA del Hito 4.
+- **Pruebas:** verificadas el 04/12/2026 → `pytest -q` = **33 aprobadas** (8 de contrato, 10 de auth, 12 de persistencia y 3 del Hito 4). `/health`, `/docs` y `/` responden 200.
+- **E2E:** los 7 pasos del flujo final (registro → login → crear principal → crear hijo → listar → eliminar → 401/403) pasaron contra el servidor real el 04/12/2026.
+- **Migración:** `alembic upgrade head` y `alembic downgrade base` terminaron con código 0.
+- **Docker:** `Dockerfile` y `.dockerignore` listos; `docker build` **pendiente de probar** en una máquina con Docker instalado.
+- **Etiquetas:** existen `v0.1-hito1`, `v0.2-hito2`, `v0.3-hito3` y `v1.0-final`.
+- **Pendientes:** correo y firma de Javier en `docs/equipo.md`, evaluación de pares, evidencia en video de la demo y prueba de `docker build`.
 
 Las páginas `docs/hito-*.md` y `docs/rubrica.md` son la guía de evaluación, no registros de aceptación docente.

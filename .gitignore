@@ -5,5 +5,7 @@ __pycache__/
 .env.*
 !.env.example
 biblioteca.db
+*.db
+*.db-journal
 reportes.log
 .DS_Store

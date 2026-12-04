@@ -36,6 +36,34 @@
 - Se prepararon `docs/checkpoint-01.md`, `docs/checkpoint-02.md` y `docs/checkpoint-03.md` retrospectivamente el 3 de diciembre de 2026; las fechas oficiales, revisión, responsables y firmas siguen pendientes del equipo.
 - Pendiente del equipo: validar con el docente la relación de esa historia y guardar evidencia de la demo.
 
+## Hito 4 · SPA, Docker y demo
+
+- **Construcción:** SPA en `frontend/` con HTML, CSS y JavaScript vanilla (sin frameworks ni build tools) servida por FastAPI en `GET /`; Dockerfile con `python:3.11-slim` fijo, dependencias antes que el código y usuario sin privilegios; `.dockerignore` para excluir `.env`, `.venv` y bases de datos; suite E2E en `tests/test_hito4.py`.
+- **Decisión:** el token vive en `sessionStorage`, no en `localStorage`, porque se borra al cerrar el navegador y reduce el riesgo ante un XSS. La SPA se sirve desde el mismo proceso de la API para evitar CORS en el flujo principal.
+- **Alternativa descartada:** usar React/Vue con build tools (lo prohíbe la guía) y guardar el token en `localStorage` sin explicar el riesgo.
+- **Trade-off:** sin framework hay más código manual para manejar el DOM, pero el entregable se explica y se ejecuta de punta a punta con `fetch`.
+
+### Verificación local
+
+- Ejecutado el 4 de diciembre de 2026: `python -m pytest -q` → **33 pruebas aprobadas** (30 previas + 3 del Hito 4).
+- Flujo E2E contra el servidor real (`uvicorn`, puerto 8000): los 7 pasos en verde → registro 201, login 200, crear principal 201, crear hijo 201, listar 200, eliminar 204, sin token 401 y recurso ajeno 403.
+- `/`, `/health` y `/docs` responden 200 con la SPA servida en la raíz.
+- `alembic upgrade head` aplicado antes de arrancar: sin él la API responde `500 no such table` (error detectado y documentado en el README).
+
+### Problema de despliegue resolví
+
+La base SQLite nacía vacía y la API fallaba con `500 no such table: usuarios` porque las tablas las crea Alembic, no el arranque de la aplicación. Se resolvió ejecutando `alembic upgrade head` antes de `uvicorn` y dejando ese paso explícito en el README; además, `Dockerfile` y `.env.example` fijan `DATABASE_URL` para que el contenedor cree su propia base.
+
+### Qué aprendí al integrar el frontend
+
+Aprendí a traducir un contrato HTTP en una interfaz: leer el `detail` de los errores 401/403/422 y mostrarlo comprensible, actualizar listas con `fetch` sin recargar la página, y manejar el estado de sesión (token y usuario) de forma que un 401 regrese al login en lugar de dejar la pantalla congelada.
+
+### Qué haría con una semana más (sin implementarlo)
+
+- Editar y eliminar tableros, y cambiar el estado de una tarea desde la lista.
+- Página de registro/contraseña olvidada y roles visibles según `user`/`admin`.
+- Despliegue en Render con PostgreSQL, pruebas E2E en el navegador (Playwright) y un Dockerfile con `docker-compose` para API y base separadas.
+
 ## Uso de IA
 
 | Hitos | Consulta | Qué se usó | Qué debe verificar el equipo |

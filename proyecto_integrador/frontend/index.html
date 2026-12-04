@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organizador de tareas</title>
+  <link rel="stylesheet" href="/frontend/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Organizador de tareas</h1>
+    <div id="sesion" class="sesion oculto">
+      <span id="usuario-actual"></span>
+      <button id="btn-salir" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <!-- Mensajes visibles de errores (401, 403, 422 y red) -->
+  <div id="aviso" class="aviso oculto" role="alert"></div>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="vista-login" class="panel">
+    <h2>Iniciar sesión</h2>
+    <form id="form-login" class="formulario" novalidate>
+      <label for="login-usuario">Usuario</label>
+      <input id="login-usuario" name="usuario" type="text" autocomplete="username" required minlength="3" maxlength="30" />
+
+      <label for="login-password">Contraseña</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8" />
+
+      <div class="acciones">
+        <button type="submit">Entrar</button>
+        <button type="button" id="btn-mostrar-registro" class="secundario">Crear cuenta</button>
+      </div>
+    </form>
+
+    <!-- Registro -->
+    <form id="form-registro" class="formulario oculto" novalidate>
+      <h3>Registro</h3>
+      <label for="reg-usuario">Usuario</label>
+      <input id="reg-usuario" name="usuario" type="text" autocomplete="username" required minlength="3" maxlength="30"
+             pattern="[a-zA-Z0-9_.\-]+" />
+      <small>3 a 30 caracteres: letras, números, punto, guion o guion bajo.</small>
+
+      <label for="reg-password">Contraseña</label>
+      <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8" />
+      <small>Mínimo 8 caracteres.</small>
+
+      <div class="acciones">
+        <button type="submit">Registrarme</button>
+        <button type="button" id="btn-cancelar-registro" class="secundario">Volver</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <section id="vista-app" class="app oculto">
+    <!-- Registros principales -->
+    <div class="columna">
+      <h2>Mis tableros</h2>
+      <form id="form-tablero" class="formulario" novalidate>
+        <label for="tablero-nombre">Nombre del tablero</label>
+        <input id="tablero-nombre" type="text" required maxlength="80" placeholder="Ej. Proyecto escolar" />
+        <label for="tablero-descripcion">Descripción (opcional)</label>
+        <textarea id="tablero-descripcion" rows="2" maxlength="500"></textarea>
+        <button type="submit">Crear tablero</button>
+      </form>
+
+      <form id="form-buscar" class="buscador" novalidate>
+        <input id="buscar-texto" type="search" placeholder="Buscar tablero por nombre…" maxlength="80" />
+        <button type="submit">Buscar</button>
+      </form>
+
+      <ul id="lista-tableros" class="lista"></ul>
+      <p id="sin-tableros" class="vacio oculto">Aún no tienes tableros. Crea uno arriba.</p>
+    </div>
+
+    <!-- Tareas (hijos) -->
+    <div class="columna">
+      <h2>Tareas <span id="tablero-activo" class="muted"></span></h2>
+
+      <form id="form-tarea" class="formulario oculto" novalidate>
+        <label for="tarea-titulo">Nueva tarea</label>
+        <input id="tarea-titulo" type="text" required maxlength="120" placeholder="Título de la tarea" />
+
+        <div class="doble">
+          <div>
+            <label for="tarea-estado">Estado</label>
+            <select id="tarea-estado">
+              <option value="pendiente">pendiente</option>
+              <option value="en_progreso">en_progreso</option>
+              <option value="hecha">hecha</option>
+            </select>
+          </div>
+          <div>
+            <label for="tarea-prioridad">Prioridad</label>
+            <select id="tarea-prioridad">
+              <option value="baja">baja</option>
+              <option value="media" selected>media</option>
+              <option value="alta">alta</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="tarea-fecha">Fecha límite (opcional)</label>
+        <input id="tarea-fecha" type="date" />
+
+        <button type="submit">Agregar tarea</button>
+      </form>
+
+      <ul id="lista-tareas" class="lista"></ul>
+      <p id="sin-tareas" class="vacio oculto">Selecciona un tablero y agrega tareas.</p>
+    </div>
+  </section>
+
+  <footer class="pie">
+    API: <a href="/docs" target="_blank" rel="noopener">/docs</a> ·
+    Salud: <a href="/health" target="_blank" rel="noopener">/health</a>
+  </footer>
+
+  <script src="/frontend/app.js"></script>
+</body>
+</html>

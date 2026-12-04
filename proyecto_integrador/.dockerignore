@@ -1,0 +1,19 @@
+# Excluido de la imagen Docker: nunca debe entrar en el build.
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+venv
+__pycache__
+*.py[cod]
+*.db
+biblioteca.db
+reportes.log
+.pytest_cache
+.ipynb_checkpoints
+docs
+tests
+README.md
+GUIA.md
