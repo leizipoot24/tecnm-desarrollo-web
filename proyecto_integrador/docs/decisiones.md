@@ -48,7 +48,7 @@
 - Ejecutado el 4 de diciembre de 2026: `python -m pytest -q` → **34 pruebas aprobadas** (8 del Hito 1, 10 del Hito 2, 13 del Hito 3 y 3 del Hito 4).
 - Flujo integrado con FastAPI `TestClient`: los 7 pasos en verde → registro 201, login 200, crear principal 201, crear hijo 201, listar 200, eliminar 204, sin token 401 y recurso ajeno 403. No es una prueba de navegador ni contra un proceso Uvicorn real.
 - `/`, `/health` y `/docs` responden 200 con la SPA servida en la raíz.
-- `v1.0-final` no se ha creado: faltan verificar Docker y guardar evidencia de la demo final.
+- `v1.0-final` existe y apunta al commit del Hito 4; faltan verificar `docker build` y guardar evidencia de la demo final.
 - `alembic upgrade head` aplicado antes de arrancar: sin él la API responde `500 no such table` (error detectado y documentado en el README).
 
 ### Problema de despliegue resolví

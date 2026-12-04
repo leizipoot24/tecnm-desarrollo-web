@@ -87,7 +87,7 @@ Para poblar datos de demo de forma explícita, define `SEED_ADMIN_USER` y `SEED_
 | 1 | Contrato, validación y pruebas de API | `v0.1-hito1` |
 | 2 | Capas, registro/login, JWT y roles | `v0.2-hito2` |
 | 3 | SQLite, migración, transacciones y controles OWASP | `v0.3-hito3` |
-| 4 | SPA, Docker y demo | `v1.0-final` (pendiente de publicar) |
+| 4 | SPA, Docker y demo | `v1.0-final` |
 
 El código evoluciona hasta el **Hito 4**. Consulta [la guía](GUIA.md), [la propuesta](docs/00-propuesta.md), [las decisiones](docs/decisiones.md), los [checkpoints 1](docs/checkpoint-01.md), [2](docs/checkpoint-02.md) y [3](docs/checkpoint-03.md), y los requisitos en `docs/hito-*.md`.
 
@@ -126,7 +126,7 @@ Actualizado el 4 de diciembre de 2026:
 - **Flujo integrado:** los 7 pasos (registro → login → crear principal → crear hijo → listar → eliminar → 401/403) pasan con `TestClient`; aún falta una prueba en navegador contra un servidor levantado con Uvicorn.
 - **Migración:** `alembic upgrade head` y `alembic downgrade base` terminaron con código 0.
 - **Docker:** `Dockerfile` y `.dockerignore` listos; `docker build` **pendiente de probar** en una máquina con Docker instalado.
-- **Etiquetas:** en GitHub existen `v0.1-hito1`, `v0.2-hito2` y `v0.3-hito3`. `v0.2-hito2` y `v0.3-hito3` apuntan al mismo commit acumulado; `v0.1-hito1` está en una línea histórica distinta. `v1.0-final` todavía no existe.
-- **Pendientes:** `docker build`, demo de 5 minutos con evidencia y publicación del tag final; también faltan la firma de Javier y la evaluación de pares en `docs/equipo.md`.
+- **Etiquetas:** en GitHub existen `v0.1-hito1`, `v0.2-hito2`, `v0.3-hito3` y `v1.0-final`. `v0.2-hito2` y `v0.3-hito3` apuntan al mismo commit acumulado; `v0.1-hito1` está en una línea histórica distinta.
+- **Pendientes:** `docker build`, demo de 5 minutos con evidencia; también faltan la firma de Javier y la evaluación de pares en `docs/equipo.md`.
 
 Las páginas `docs/hito-*.md` y `docs/rubrica.md` son la guía de evaluación, no registros de aceptación docente.
