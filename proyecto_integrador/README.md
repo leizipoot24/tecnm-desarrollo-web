@@ -1,137 +1,93 @@
-# Proyecto Integrador · [Nombre del proyecto]
+# Organizador de tareas · Proyecto Integrador
 
-**Curso:** Desarrollo de Aplicaciones Web (DAB-2201)  
-**Equipo:** [Nombre 1] y [Nombre 2]  
-**Dominio elegido:** [Tablero → Tarea | Espacio → Reserva | Categoría → Gasto]  
-**Repositorio:** [enlace al repositorio]  
-**Docente:** MCC. Iván Márquez Larios (`ijmarquezl`)
+**Curso:** Desarrollo de Aplicaciones Web (DAB-2201) · TecNM Campus Cancún
+**Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz
+**Dominio:** Tablero → Tarea
+**Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web/tree/main/proyecto_integrador
 
-> Guía oficial del proyecto: [`GUIA.md`](GUIA.md)
+API REST para que cada usuario organice sus tableros y tareas. Un administrador puede consultar los tableros de todos; cada usuario normal solo ve y modifica los propios.
 
----
+## Alcance y reglas
 
-## 1. ¿Qué resuelve?
+- Tablero: nombre (1–80 caracteres), descripción (máximo 500) y propietario.
+- Tarea: título (1–120), estado `pendiente`, `en_progreso` o `hecha`, prioridad `baja`, `media` o `alta`, y fecha límite opcional.
+- Un tablero contiene muchas tareas. Solo el propietario o un administrador accede a ellas.
+- No incluye SPA, despliegue ni Docker: corresponden al Hito 4.
 
-[Explica en 3–5 líneas qué problema resuelve el producto y para quién. Sin tecnicismos innecesarios.]
+## Stack
 
-## 2. Alcance
+Python 3.10+, FastAPI, Pydantic, SQLAlchemy 2, Alembic, SQLite, JWT y Argon2. Las consultas se construyen con SQLAlchemy y parámetros; CORS usa una lista de orígenes permitidos.
 
-- Entidad principal: [nombre]
-- Entidad secundaria: [nombre]
-- Usuario: registro, login y rol `user`/`admin`
-- Interfaz: una SPA con login, lista, formulario y eliminar
-- Fuera de alcance: [lo que decidieron no hacer]
+## Instalación y ejecución
 
-## 3. Stack
-
-- Backend: [FastAPI / PHP 8]
-- Base de datos: [SQLite / PostgreSQL]
-- ORM / migraciones: [SQLAlchemy + Alembic / otro]
-- Frontend: HTML, CSS y JavaScript vanilla
-- Pruebas: [pytest + httpx / Postman + Newman]
-
-## 4. Cómo ejecutarlo
-
-### Variables de entorno
-
-Copia `.env.example` a `.env` y completa:
-
-```bash
-DATABASE_URL=sqlite:///proyecto.db
-SECRET_KEY=cambia-esta-clave
-ENTORNO=dev
-```
-
-### Instalación
-
-```bash
+```powershell
+cd proyecto_integrador
 python -m venv .venv
-source .venv/bin/activate       # En Windows: .venv\Scripts\activate
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-### Base de datos
+Cambia `SECRET_KEY` en `.env` por una clave aleatoria larga. No subas `.env`.
 
-```bash
+```powershell
 alembic upgrade head
-```
-
-### Servidor
-
-```bash
 uvicorn src.main:app --reload --port 8000
 ```
 
-Abre `http://127.0.0.1:8000/docs`.
+Documentación: <http://127.0.0.1:8000/docs>. Estado: <http://127.0.0.1:8000/health>.
 
-### Pruebas
+## Rutas
 
-```bash
+| Método | Ruta | Descripción | Auth |
+| --- | --- | --- | --- |
+| GET | `/health` | Estado | No |
+| POST | `/api/registro` | Registra usuario | No |
+| POST | `/api/token` | Login y JWT | No |
+| GET | `/api/tableros` | Lista propios; admin lista todos | Sí |
+| POST | `/api/tableros` | Crea tablero | Sí |
+| GET | `/api/tableros/buscar?texto=clase` | Busca por nombre | Sí |
+| GET | `/api/tableros/{id}/tareas?estado=pendiente` | Lista tareas | Sí |
+| POST | `/api/tableros/{id}/tareas` | Crea tarea | Sí |
+| GET | `/api/tareas/{id}` | Consulta tarea | Sí |
+| DELETE | `/api/tareas/{id}` | Elimina tarea | Sí |
+
+Registro de ejemplo: `POST /api/registro` con `{"usuario":"ana","password":"ClaveSegura123"}`. Usa el token devuelto por `/api/token` como `Authorization: Bearer <token>`.
+
+Para poblar datos de demo de forma explícita, define `SEED_ADMIN_USER` y `SEED_ADMIN_PASSWORD` (mínimo 12 caracteres) en el entorno y ejecuta `python -m seed`. El script no tiene credenciales por defecto.
+
+## Hitos
+
+| Hito | Contenido | Tag |
+| --- | --- | --- |
+| 1 | Contrato, validación y pruebas de API | `v0.1-hito1` |
+| 2 | Capas, registro/login, JWT y roles | `v0.2-hito2` |
+| 3 | SQLite, migración, transacciones y controles OWASP | `v0.3-hito3` |
+| 4 | SPA, Docker y demo | `v1.0-final` |
+
+El código evoluciona hasta el Hito 3. Consulta [la guía](GUIA.md), [la propuesta](docs/00-propuesta.md), [las decisiones](docs/decisiones.md), los [checkpoints 1](docs/checkpoint-01.md), [2](docs/checkpoint-02.md) y [3](docs/checkpoint-03.md), y los requisitos en `docs/hito-*.md`.
+
+## Pruebas
+
+```powershell
 pytest -q
 ```
 
-## 5. Endpoints
+Las suites por hito incluyen 8 casos de contrato, 10 de autenticación/autorización y 12 de persistencia/seguridad.
 
-| Método | Ruta | Qué hace | Auth |
-| :--- | :--- | :--- | :---: |
-| POST | `/api/registro` | Crea un usuario | No |
-| POST | `/api/token` | Login y JWT | No |
-| GET | `/api/[padres]` | Lista los míos; admin ve todos | Sí |
-| POST | `/api/[padres]` | Crea un registro principal | Sí |
-| GET | `/api/[padres]/{id}/[hijos]` | Lista los hijos del padre | Sí |
-| POST | `/api/[padres]/{id}/[hijos]` | Crea un hijo | Sí |
-| GET | `/api/[hijos]/{id}` | Consulta un hijo | Sí |
-| DELETE | `/api/[hijos]/{id}` | Elimina (dueño o admin) | Sí |
-| GET | `/health` | Estado del servicio | No |
+## Equipo y autoría
 
-> En el Hito 1 se usa un usuario fijo; desde el Hito 2, la columna **Auth** indica token real.
+Ambos integrantes deben comprender, ejecutar y revisar el código. Las consultas asistidas por IA se registran en `docs/decisiones.md`.
 
-Completa la tabla con tus rutas reales y el ejemplo de solicitud/respuesta.
+## Estado de revisión
 
-## 6. Demo
+Actualizado el 3 de diciembre de 2026:
 
-- **URL local:** `http://127.0.0.1:8000`
-- **URL pública (opcional):** [enlace]
-- **Video de respaldo (opcional):** [enlace]
-- **Guion de 5 minutos:** salud → login → crear → listar → eliminar → error controlado → cierre.
+- **Código:** los hitos 1–3 están en `main` desde las 14:42 de ese día (commit `d0397d6`). `src/` contiene la aplicación completa (`main.py`, `routers/`, `services/`, `repositories/`, `models/`, `schemas/`, `core/`).
+- **Pruebas:** verificadas en un clon limpio el 03/12/2026 → `pytest -q` = **30 aprobadas** (8 del Hito 1, 10 del Hito 2, 12 del Hito 3). El snapshot del tag `v0.1-hito1` también se ejecutó por separado: **8 aprobadas**. `/health`, `/docs` y `/openapi.json` responden 200 (7 rutas documentadas).
+- **Migración:** `alembic upgrade head` y `alembic downgrade base` terminaron con código 0 el 03/12/2026.
+- **Etiquetas:** existen `v0.1-hito1`, `v0.2-hito2` y `v0.3-hito3`; `v0.2` y `v0.3` apuntan al mismo commit acumulado (`29d6831`) y `v0.1` está en una línea histórica anterior — pendiente de confirmación del docente.
+- **Checkpoints:** `docs/checkpoint-01.md`, `checkpoint-02.md` y `checkpoint-03.md` completados el 03/12/2026 con evidencia reproducible; faltan fecha oficial, revisión y firmas del equipo.
+- **Pendientes:** datos de contacto y reparto en `docs/equipo.md`, firmas de los checkpoints y evidencia de demo del Hito 4 (SPA, Docker y E2E aún no construidos).
 
-## 7. Hitos y etiquetas
-
-| Hito | Fecha | Tag | Estado |
-| :--- | :--- | :--- | :--- |
-| 1. Contrato y mock | Sesión 10 | `v0.1-hito1` | [ ] |
-| 2. Capas y seguridad | Sesión 20 | `v0.2-hito2` | [ ] |
-| 3. Persistencia y OWASP | Sesión 30 | `v0.3-hito3` | [ ] |
-| 4. Producto | Sesión 40 | `v1.0-final` | [ ] |
-
-## 8. Decisiones y evidencias
-
-- Decisiones por hito: [`docs/decisiones.md`](docs/decisiones.md) (plantilla)
-- Propuesta: [`docs/00-propuesta.md`](docs/00-propuesta.md)
-- Checkpoints: usa [`docs/checkpoint.md`](docs/checkpoint.md) y guarda cada uno como `docs/checkpoint-0X.md`.
-- Evidencias: [`docs/evidencias/`](docs/evidencias/)
-
-## 9. Equipo
-
-| Integrante | Rol principal | Commits | Contacto |
-| :--- | :--- | :---: | :--- |
-| [Nombre 1] | Backend y datos | [ ] | [ ] |
-| [Nombre 2] | Frontend y calidad | [ ] | [ ] |
-
-Acuerdo de equipo: [`docs/equipo.md`](docs/equipo.md).
-
-## 10. IA y autoría
-
-- [ ] El código fue comprendido y probado por ambos.
-- [ ] Las consultas a IA están documentadas en `docs/decisiones.md`.
-- [ ] No se copió código de otro equipo ni del docente sin citar.
-- [ ] No hay secretos ni datos personales en el repositorio.
-
-## 11. Checklist de entrega
-
-- [ ] `pytest` en verde.
-- [ ] `/docs` y `/health` responden.
-- [ ] README actualizado.
-- [ ] Tag del hito creado y empujado.
-- [ ] `docs/decisiones.md` con la página del hito.
-- [ ] Demo de 5 minutos ensayada.
+Las páginas `docs/hito-*.md` y `docs/rubrica.md` son la guía de evaluación, no registros de aceptación docente.

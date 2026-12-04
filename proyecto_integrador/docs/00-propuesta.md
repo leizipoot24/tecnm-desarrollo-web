@@ -1,124 +1,48 @@
-# Propuesta del Proyecto Integrador
+# Propuesta · Organizador de tareas
 
-**Curso:** Desarrollo de Aplicaciones Web (DAB-2201)  
-**Equipo:** [Nombre 1] y [Nombre 2]  
-**Dominio elegido:** [Tablero → Tarea | Espacio → Reserva | Categoría → Gasto]  
-**Repositorio:** [enlace]  
-**Fecha:** [DD/MM/AAAA]
+**Curso:** Desarrollo de Aplicaciones Web (DAB-2201) · TecNM Campus Cancún
+**Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz
+**Dominio:** Tablero → Tarea
 
-> Entrega: **sesión 4**, antes de la clase. Extensión máxima: 2 páginas.
+## Problema y usuario
 
----
+Estudiantes y equipos pequeños suelen repartir pendientes entre mensajes y notas sueltas. Este sistema reúne tareas en tableros, permite consultar su estado y deja que cada integrante administre sus propios registros.
 
-## 1. Problema y usuario
+## Entidades y reglas
 
-[¿Qué problema resuelve? ¿Quién lo usaría? ¿Por qué es útil? 3–5 líneas.]
+- **Tablero:** `id`, `nombre` (1–80), `descripcion` (0–500), `usuario_id`.
+- **Tarea:** `id`, `tablero_id`, `titulo` (1–120), `estado` (`pendiente`, `en_progreso`, `hecha`), `prioridad` (`baja`, `media`, `alta`), `fecha_limite` opcional.
+- **Usuario:** `id`, `usuario` único (3–30), `password_hash`, `rol` (`user` o `admin`). Nunca se devuelve la contraseña.
+- Relación: un tablero tiene muchas tareas; cada operación protegida comprueba el dueño.
 
-## 2. Entidades
+## Contrato
 
-### Entidad principal: [nombre]
+| Método | Ruta | Hito |
+| --- | --- | --- |
+| GET | `/health` | 1 |
+| GET / POST | `/api/tableros` | 1 |
+| GET / POST | `/api/tableros/{id}/tareas` | 1 |
+| GET / DELETE | `/api/tareas/{id}` | 1 |
+| POST | `/api/registro` | 2 |
+| POST | `/api/token` | 2 |
+| GET | `/api/tableros/buscar?texto=...` | 3 |
 
-| Campo | Tipo | Obligatorio | Regla |
-| :--- | :--- | :---: | :--- |
-| id | entero | sí | generado por el servidor |
-| [campo] | [tipo] | [sí/no] | [longitud, rango, etc.] |
-| usuario_id | entero | sí | dueño del registro |
+Las rutas de negocio usan usuario fijo en Hito 1 y Bearer JWT en Hitos 2 y 3. Errores esperados: 401 sin token válido, 403 por recurso ajeno, 404 si no existe y 422 si falla la validación.
 
-### Entidad secundaria: [nombre]
+## Arquitectura y plan
 
-| Campo | Tipo | Obligatorio | Regla |
-| :--- | :--- | :---: | :--- |
-| id | entero | sí | generado por el servidor |
-| [padre]_id | entero | sí | llave foránea |
-| [campo] | [tipo] | [sí/no] | [regla] |
+FastAPI/Pydantic, SQLAlchemy 2, Alembic, SQLite, JWT y Argon2; frontend vanilla queda para Hito 4. Hito 1 define el contrato y pruebas; Hito 2 separa routers, servicios y repositorios e incorpora roles; Hito 3 usa migraciones, persistencia, transacciones, búsqueda parametrizada y CORS por lista blanca.
 
-### Usuario
+## Riesgos
 
-| Campo | Tipo | Regla |
-| :--- | :--- | :--- |
-| id | entero | generado por el servidor |
-| usuario | texto | único, 3–30 caracteres |
-| password_hash | texto | nunca se devuelve |
-| rol | texto | `user` o `admin` |
+| Riesgo | Mitigación |
+| --- | --- |
+| Exposición de datos ajenos | Verificar propiedad en cada operación y cubrir user/admin |
+| Inyección SQL | Consultas SQLAlchemy parametrizadas |
+| Pérdida de datos | Probar upgrade/downgrade con base temporal |
 
-**Relación:** [Entidad principal] 1 → N [Entidad secundaria].
+**Pendiente del equipo:** completar fecha, confirmar reparto de roles y firmar el acuerdo. El README histórico del Hito 1 ya registra el dominio Tablero → Tarea.
 
-## 3. Endpoints
+## Estado de implementación (revisión local)
 
-Máximo 10. Marca con `*` los que existen desde el Hito 1.
-
-| # | Método | Ruta | Qué hace | Auth | Hito |
-| :---: | :--- | :--- | :--- | :---: | :---: |
-| 1 | POST | `/api/registro` | Crea usuario | No | 2 |
-| 2 | POST | `/api/token` | Login y JWT | No | 2 |
-| 3 | GET | `/api/[padres]` | Lista los míos | Sí | 1* |
-| 4 | POST | `/api/[padres]` | Crea principal | Sí | 1* |
-| 5 | GET | `/api/[padres]/{id}/[hijos]` | Lista hijos | Sí | 1* |
-| 6 | POST | `/api/[padres]/{id}/[hijos]` | Crea hijo | Sí | 1* |
-| 7 | GET | `/api/[hijos]/{id}` | Consulta hijo | Sí | 1* |
-| 8 | DELETE | `/api/[hijos]/{id}` | Elimina hijo | Sí | 1* |
-| 9 | GET | `/health` | Estado | No | 1* |
-| 10 | [opcional] | [ruta] | [filtro o total] | Sí | 3 |
-
-> En el Hito 1 se usa un usuario fijo; la autenticación real llega en el Hito 2.
-
-## 4. Reglas de negocio
-
-1. [Regla 1: por ejemplo, el estado solo puede ser pendiente, en_progreso o hecha.]
-2. [Regla 2: por ejemplo, no se permiten reservas solapadas.]
-3. [Regla 3: por ejemplo, el monto debe ser mayor que cero.]
-4. [Regla 4: solo el dueño o un admin puede modificar/eliminar.]
-5. [Regla 5: filtro o total calculado.]
-
-## 5. Casos de prueba del Hito 1
-
-| # | Caso | Entrada | Resultado esperado |
-| :---: | :--- | :--- | :--- |
-| 1 | Crear principal válido | [JSON] | 201 |
-| 2 | Crear principal inválido | [JSON] | 422 |
-| 3 | Listar principales | — | 200 |
-| 4 | Crear hijo válido | [JSON] | 201 |
-| 5 | Hijo de un padre inexistente | [id] | 404 |
-| 6 | Eliminar hijo | [id] | 204 |
-| 7 | Obtener hijo eliminado | [id] | 404 |
-| 8 | Método no permitido | [ruta] | 405 |
-
-## 6. Riesgos y mitigación
-
-| Riesgo | Probabilidad | Impacto | Mitigación |
-| :--- | :---: | :---: | :--- |
-| [Riesgo 1] | [alta/media/baja] | [alto/medio/bajo] | [acción] |
-| [Riesgo 2] | [ ] | [ ] | [acción] |
-| [Riesgo 3] | [ ] | [ ] | [acción] |
-
-## 7. Plan por hito
-
-| Hito | Qué tendremos listo | Responsable principal |
-| :--- | :--- | :--- |
-| 1 | [Mock API, OpenAPI, pruebas] | [ ] |
-| 2 | [Capas, auth, RBAC] | [ ] |
-| 3 | [Persistencia, migración, OWASP] | [ ] |
-| 4 | [SPA, Dockerfile, demo] | [ ] |
-
-## 8. Roles y compromiso
-
-| Integrante | Rol principal | Horas estimadas por semana | Commits por hito |
-| :--- | :--- | :---: | :---: |
-| [Nombre 1] | [Backend/datos] | [ ] | [ ] |
-| [Nombre 2] | [Frontend/calidad] | [ ] | [ ] |
-
-- [ ] Ambos leyeron la guía oficial.
-- [ ] Ambos aceptan el alcance y las reglas.
-- [ ] Ambos se comprometen a tener al menos un commit por hito.
-
-## 9. Declaración de alcance
-
-Confirmamos que el proyecto:
-
-- [ ] Usa **2 entidades de negocio + usuario**.
-- [ ] Tiene **8–10 endpoints**.
-- [ ] No incluye pagos, chat, tiempo real, IA, apps móviles ni APIs externas.
-- [ ] Usa el stack permitido.
-- [ ] No copia el dominio ni el código de los laboratorios.
-
-**Firmas:** [Nombre 1] · [Nombre 2]
+La rama `main` contiene la implementación acumulada hasta persistencia y seguridad del Hito 3. El 3 de diciembre de 2026 se ejecutaron las 30 pruebas automatizadas y la migración se aplicó y revirtió en una base temporal. La versión etiquetada del Hito 1 conserva la API en memoria; `main` usa SQLite y JWT. El equipo debe confirmar con el docente si esta línea histórica separada satisface la forma de entrega solicitada.

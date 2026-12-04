@@ -1,0 +1,71 @@
+# Checkpoint 03 · Estado del Hito 3 y ensayo del Hito 4
+
+**Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz  
+**Dominio:** Tablero → Tarea  
+**Sesión objetivo:** 35 · **Preparado:** 03/12/2026 (entrega retroactiva)  
+**Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web  
+**Tag / commit:** `v0.3-hito3` · `29d6831` (commit acumulado; ver bloqueo)  
+**Pruebas:** 12/12 del Hito 3 (dentro de 30/30 en `main`)  
+**OpenAPI:** `http://127.0.0.1:8000/docs`
+
+> Este checkpoint registra el estado real al cierre de la sesión 35: el Hito 3 está completo y el Hito 4 aún no se construye.
+
+## 1. Hecho (con evidencia)
+
+- [x] Modelos ORM (SQLAlchemy 2) y migración Alembic en `src/` y `migrations/`; script `seed.py` para datos de ejemplo.
+- [x] Persistencia SQLite con transacciones: crear o eliminar una tarea actualiza el contador del tablero en la misma transacción; ante fallo de escritura se revierte la sesión.
+- [x] Búsqueda parametrizada por nombre (`GET /api/tableros/buscar?texto=...`) construida con SQLAlchemy; CORS con lista blanca configurable por variable de entorno.
+- [x] Doce pruebas de persistencia/seguridad en verde (03/12/2026, clon limpio): **12/12**.
+- [x] Migración verificada el 03/12/2026: `alembic upgrade head` y `alembic downgrade base` terminaron con código 0 sobre una base de prueba.
+- [x] `docs/decisiones.md` con la página del Hito 3 (esquema elegido, operación transaccional y por qué, protección de la búsqueda).
+- [x] Etiqueta [`v0.3-hito3`](https://github.com/JavierAlexander2001/tecnm-desarrollo-web/tree/v0.3-hito3/proyecto_integrador) empujada a GitHub.
+- [x] Capturas de los hitos 1–3 en `docs/evidencias/`.
+
+**Pendiente del Hito 4:** no hay interfaz, Docker ni E2E todavía — `frontend/` solo contiene `.gitkeep`. Corresponden al Hito 4 y están en el plan de la sección 2.
+
+## 2. Siguiente (plan de cierre del Hito 4)
+
+1. [ ] SPA de una página en `frontend/`: login, listas, creación y eliminación con `fetch` (HTML/CSS/JavaScript vanilla, sin frameworks ni build).
+2. [ ] `Dockerfile` (Python slim con versión fija, dependencias antes del código, usuario sin privilegios, `uvicorn` en `0.0.0.0:8000`, sin `.env`).
+3. [ ] Flujo E2E de siete pasos en verde (pytest + httpx o Postman/Newman) y tag `v1.0-final`.
+4. [ ] Demo de 5 minutos ensayada y evidencia (captura o video) en `docs/evidencias/`.
+5. [ ] Completar fecha oficial, revisión y firmas de este checkpoint.
+
+## 3. Bloqueo
+
+- **Etiqueta compartida:** `v0.2-hito2` y `v0.3-hito3` apuntan al mismo commit `29d6831`; pendiente de confirmación docente (pregunta registrada en el Checkpoint 02).
+- El Hito 4 no está construido: es el siguiente trabajo del equipo, no un bloqueo técnico.
+
+## 4. Guion de ensayo actual (3 minutos)
+
+Mostrar `/health` y `/docs` → registro/login → crear tablero y tarea → filtrar/listar → probar 401/403/422 → mostrar persistencia tras reiniciar la API.
+
+## 5. Evidencia de pruebas
+
+Salida del 03/12/2026 en un clon limpio:
+
+```text
+$ pytest -q tests/test_hito3.py
+12 passed, 1 warning in 2.70s
+
+$ alembic upgrade head
+exit code 0 (base creada)
+$ alembic downgrade base
+exit code 0 (base revertida)
+
+$ pytest -q   (suite completa en main)
+30 passed, 1 warning in 6.41s
+```
+
+## 6. Preguntas para el docente
+
+1. ¿Las etiquetas `v0.2-hito2` y `v0.3-hito3` en el mismo commit acumulado son aceptables, o se requieren snapshots separados?
+
+## 7. Compromiso del equipo
+
+- [ ] Ambos integrantes revisaron este checkpoint.
+- [ ] El siguiente paso tiene responsable y fecha.
+- [ ] El repositorio está actualizado y el tag/commit es accesible.
+
+**Firmas:** Javier Alexander Aviles Darza ______________ · Leszi Astril Cabrera Tuz ______________  
+**Fecha:** ____ / ____ / ________

@@ -1,21 +1,31 @@
 # Acuerdo de equipo
 
-**Proyecto:** [Nombre del proyecto]  
+**Proyecto:** Organizador de tareas (nombre de trabajo)
 **Curso:** Desarrollo de Aplicaciones Web (DAB-2201)  
-**Dominio:** [Tablero → Tarea | Espacio → Reserva | Categoría → Gasto]  
-**Repositorio:** [enlace]  
-**Fecha:** [DD/MM/AAAA]
+**Dominio:** Tablero → Tarea
+**Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web/tree/main/proyecto_integrador
+**Fecha del acuerdo:** [completar por el equipo]
 
 > Este acuerdo se firma antes del Hito 1 y se conserva en `docs/equipo.md`.
 
 ---
 
-## 1. Integrantes y roles
+## 📋 Pendientes antes del cierre del viernes 04/12/2026, 23:59
+
+- [ ] **Fecha del acuerdo** (encabezado) y **reparto por hito** (sección 5).
+- [ ] **Correos / Teams** de ambos integrantes (sección 1).
+- [ ] **Canal, reuniones y registro de acuerdos** (sección 2).
+- [ ] **Evaluación de pares del Hito 2** (sección 7).
+- [ ] **Firmas** de ambos integrantes (sección 8).
+
+---
+
+## 1. Integrantes y roles sugeridos (confirmar)
 
 | Integrante | Rol principal | Rol secundario | Correo / Teams |
 | :--- | :--- | :--- | :--- |
-| [Nombre 1] | Backend y datos | Pruebas / documentación | [ ] |
-| [Nombre 2] | Frontend y calidad | Backend / integración | [ ] |
+| Javier Alexander Aviles Darza | Backend y datos | Pruebas / documentación | [completar] |
+| Leszi Astril Cabrera Tuz | Frontend y calidad | Backend / integración | [completar] |
 
 **Regla:** ambos deben poder explicar todo el proyecto. El rol secundario existe para evitar dependencias de una sola persona.
 
@@ -67,7 +77,7 @@ Cada persona debe tener al menos **un commit significativo por hito**, aunque el
 
 Se completa en el Hito 2 y en el Hito 4. Escala de 1 a 5:
 
-| Criterio | [Nombre 1] | [Nombre 2] |
+| Criterio | Javier Alexander Aviles Darza | Leszi Astril Cabrera Tuz |
 | :--- | :---: | :---: |
 | Cumplió sus tareas a tiempo | [ ] | [ ] |
 | Comunicación y disponibilidad | [ ] | [ ] |
