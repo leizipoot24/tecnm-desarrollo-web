@@ -1,14 +1,17 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
-from sqlalchemy.orm import Session
 
-from src.core.dependencies import commit_or_conflict, get_current_user, get_db, get_repository
+from src.core.dependencies import commit_or_conflict, get_current_user, get_db, get_repository, get_service
 from src.core.security import create_access_token, hash_password, verify_password
 from src.models import Board, User
 from src.repositories.data import DataRepository
-from src.schemas.api import BoardCreate, BoardOut, Credentials, TaskCreate, TaskOut, TokenOut, UserOut
+from src.schemas.api import BoardCreate, BoardOut, Credentials, ErrorEnvelope, TaskCreate, TaskOut, TokenOut, UserOut
 from src.services.data import DataService
 
-router = APIRouter(prefix="/api")
+_error_responses = {
+    status: {"model": ErrorEnvelope, "description": "Error de la solicitud"}
+    for status in (401, 403, 404, 405, 409, 422, 500)
+}
+router = APIRouter(prefix="/api", responses=_error_responses)
 
 
 @router.post("/registro", response_model=UserOut, status_code=201)
@@ -35,8 +38,8 @@ def list_boards(user: User = Depends(get_current_user), repo: DataRepository = D
 
 
 @router.post("/tableros", response_model=BoardOut, status_code=201)
-def create_board(data: BoardCreate, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    return DataService(db).create_board(data.nombre, data.descripcion, user.id)
+def create_board(data: BoardCreate, user: User = Depends(get_current_user), service: DataService = Depends(get_service)):
+    return service.create_board(data.nombre, data.descripcion, user.id)
 
 
 def owned_board(board_id: int, user: User, repo: DataRepository) -> Board:
@@ -55,12 +58,12 @@ def list_tasks(board_id: int, estado: str | None = Query(default=None, pattern="
 
 
 @router.post("/tableros/{board_id}/tareas", response_model=TaskOut, status_code=201)
-def create_task(board_id: int, data: TaskCreate, user: User = Depends(get_current_user), db: Session = Depends(get_db), repo: DataRepository = Depends(get_repository)):
+def create_task(board_id: int, data: TaskCreate, user: User = Depends(get_current_user), repo: DataRepository = Depends(get_repository), service: DataService = Depends(get_service)):
     board = owned_board(board_id, user, repo)
     values = data.model_dump()
     if values["fecha_limite"] is not None:
         values["fecha_limite"] = values["fecha_limite"].isoformat()
-    return DataService(db).create_task(board, values)
+    return service.create_task(board, values)
 
 
 @router.get("/tareas/{task_id}", response_model=TaskOut)
@@ -73,18 +76,12 @@ def get_task(task_id: int, user: User = Depends(get_current_user), repo: DataRep
 
 
 @router.delete("/tareas/{task_id}", status_code=204)
-def delete_task(task_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db), repo: DataRepository = Depends(get_repository)):
+def delete_task(task_id: int, user: User = Depends(get_current_user), repo: DataRepository = Depends(get_repository), service: DataService = Depends(get_service)):
     task = repo.task(task_id)
     if task is None:
         raise HTTPException(status_code=404, detail="Tarea no encontrada")
     board = owned_board(task.tablero_id, user, repo)
-    try:
-        board.tareas_count = max(0, board.tareas_count - 1)
-        db.delete(task)
-        db.commit()
-    except Exception:
-        db.rollback()
-        raise
+    service.delete_task(board, task)
     return Response(status_code=204)
 
 

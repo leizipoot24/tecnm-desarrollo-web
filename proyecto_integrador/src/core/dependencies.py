@@ -9,6 +9,7 @@ from src.core.database import SessionLocal
 from src.core.security import decode_access_token
 from src.models import User
 from src.repositories.data import DataRepository
+from src.services.data import DataService
 
 bearer = HTTPBearer(auto_error=False)
 
@@ -23,6 +24,10 @@ def get_db() -> Generator[Session, None, None]:
 
 def get_repository(db: Session = Depends(get_db)) -> DataRepository:
     return DataRepository(db)
+
+
+def get_service(db: Session = Depends(get_db), repo: DataRepository = Depends(get_repository)) -> DataService:
+    return DataService(db, repo=repo)
 
 
 def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer), db: Session = Depends(get_db)) -> User:

@@ -24,10 +24,20 @@ def client():
 
     app.dependency_overrides[get_db] = override_db
     with TestClient(app) as test_client:
+        test_client.db_session_factory = TestingSession
         yield test_client
     app.dependency_overrides.clear()
     Base.metadata.drop_all(engine)
     engine.dispose()
+
+
+@pytest.fixture
+def db_session(client):
+    db = client.db_session_factory()
+    try:
+        yield db
+    finally:
+        db.close()
 
 
 @pytest.fixture

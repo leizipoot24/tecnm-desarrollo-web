@@ -29,6 +29,7 @@ Copy-Item .env.example .env
 ```
 
 Cambia `SECRET_KEY` en `.env` por una clave aleatoria larga. No subas `.env`.
+En despliegues configura también `ENTORNO=production`; la aplicación rechaza al iniciar las claves de ejemplo o las claves menores de 32 caracteres.
 
 ```powershell
 alembic upgrade head
@@ -48,7 +49,8 @@ En `frontend/` vive una página única en HTML, CSS y JavaScript vanilla (sin fr
 - Lista y creación de **tareas** (hijos) del tablero seleccionado.
 - **Eliminar** tarea con confirmación; la lista se actualiza sin recargar la página.
 - Errores **401** (vuelve al login), **403**, **422**, **409** y de red visibles en un aviso.
-- El token se guarda en `sessionStorage` (se borra al cerrar el navegador), no en `localStorage`.
+- Errores de API con el mismo sobre `error.codigo` / `error.mensaje`; validaciones también incluyen `error.detalles`.
+- El token se guarda en `sessionStorage` (se borra al cerrar la pestaña), no en `localStorage`. Esto limita su persistencia, pero no evita XSS.
 
 ## Docker
 
@@ -85,7 +87,7 @@ Para poblar datos de demo de forma explícita, define `SEED_ADMIN_USER` y `SEED_
 | 1 | Contrato, validación y pruebas de API | `v0.1-hito1` |
 | 2 | Capas, registro/login, JWT y roles | `v0.2-hito2` |
 | 3 | SQLite, migración, transacciones y controles OWASP | `v0.3-hito3` |
-| 4 | SPA, Docker y demo | `v1.0-final` |
+| 4 | SPA, Docker y demo | `v1.0-final` (pendiente de publicar) |
 
 El código evoluciona hasta el **Hito 4**. Consulta [la guía](GUIA.md), [la propuesta](docs/00-propuesta.md), [las decisiones](docs/decisiones.md), los [checkpoints 1](docs/checkpoint-01.md), [2](docs/checkpoint-02.md) y [3](docs/checkpoint-03.md), y los requisitos en `docs/hito-*.md`.
 
@@ -109,7 +111,7 @@ Estos 7 pasos están automatizados en `tests/test_hito4.py` y se ejecutan con `p
 pytest -q
 ```
 
-**33 pruebas:** 8 de contrato (Hito 1), 10 de autenticación/autorización (Hito 2), 12 de persistencia/seguridad (Hito 3) y 3 del Hito 4 (flujo E2E + SPA).
+**34 pruebas:** 8 de contrato (Hito 1), 10 de autenticación/autorización (Hito 2), 13 de persistencia/seguridad (Hito 3) y 3 del Hito 4 (flujo E2E + SPA).
 
 ## Equipo y autoría
 
@@ -120,11 +122,11 @@ Ambos integrantes deben comprender, ejecutar y revisar el código. Las consultas
 Actualizado el 4 de diciembre de 2026:
 
 - **Código:** los hitos 1–4 están en `main`. `src/` contiene la aplicación completa y `frontend/` la SPA del Hito 4.
-- **Pruebas:** verificadas el 04/12/2026 → `pytest -q` = **33 aprobadas** (8 de contrato, 10 de auth, 12 de persistencia y 3 del Hito 4). `/health`, `/docs` y `/` responden 200.
-- **E2E:** los 7 pasos del flujo final (registro → login → crear principal → crear hijo → listar → eliminar → 401/403) pasaron contra el servidor real el 04/12/2026.
+- **Pruebas:** verificadas el 04/12/2026 → `pytest -q` = **34 aprobadas** (8 de contrato, 10 de auth, 13 de persistencia y 3 del Hito 4). `/health`, `/docs` y `/` responden 200.
+- **Flujo integrado:** los 7 pasos (registro → login → crear principal → crear hijo → listar → eliminar → 401/403) pasan con `TestClient`; aún falta una prueba en navegador contra un servidor levantado con Uvicorn.
 - **Migración:** `alembic upgrade head` y `alembic downgrade base` terminaron con código 0.
 - **Docker:** `Dockerfile` y `.dockerignore` listos; `docker build` **pendiente de probar** en una máquina con Docker instalado.
-- **Etiquetas:** existen `v0.1-hito1`, `v0.2-hito2`, `v0.3-hito3` y `v1.0-final`.
-- **Pendientes:** correo y firma de Javier en `docs/equipo.md`, evaluación de pares, evidencia en video de la demo y prueba de `docker build`.
+- **Etiquetas:** en GitHub existen `v0.1-hito1`, `v0.2-hito2` y `v0.3-hito3`. `v0.2-hito2` y `v0.3-hito3` apuntan al mismo commit acumulado; `v0.1-hito1` está en una línea histórica distinta. `v1.0-final` todavía no existe.
+- **Pendientes:** `docker build`, demo de 5 minutos con evidencia y publicación del tag final; también faltan la firma de Javier y la evaluación de pares en `docs/equipo.md`.
 
 Las páginas `docs/hito-*.md` y `docs/rubrica.md` son la guía de evaluación, no registros de aceptación docente.

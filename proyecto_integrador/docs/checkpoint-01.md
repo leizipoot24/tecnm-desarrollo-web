@@ -1,6 +1,6 @@
 # Checkpoint 01 · Cierre del Hito 1
 
-**Equipo:** Javier Alexander Aviles Darza y Leizi Astril Poot Cabrera  
+**Equipo:** Javier Alexander Aviles Darza y Leizi Astril Poot Cabrera
 **Dominio:** Tablero → Tarea  
 **Sesión objetivo:** 15 · **Preparado:** 03/12/2026 (entrega retroactiva)  
 **Cierre del Hito 1:** viernes 04/12/2026, 23:59 (indicación del docente)  
@@ -23,7 +23,7 @@
 ## 2. Siguiente
 
 1. [x] Completar fecha oficial, revisión y firmas de este checkpoint.
-2. [x] Confirmar con el docente que la etiqueta `v0.1-hito1` (línea histórica distinta de `main`) sirve como evidencia del Hito 1.
+2. [ ] Confirmar con el docente que la etiqueta `v0.1-hito1` (línea histórica distinta de `main`) sirve como evidencia del Hito 1; no hay respuesta adjunta en el repositorio.
 3. [x] Recibir la re-verificación del Hito 1 antes del cierre del viernes 04/12/2026, 23:59.
 
 **Fecha estimada de cierre:** 04/12/2026.

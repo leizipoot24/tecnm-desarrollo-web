@@ -21,6 +21,21 @@ class TokenOut(BaseModel):
     token_type: str = "bearer"
 
 
+class ErrorDetail(BaseModel):
+    campo: str
+    mensaje: str
+
+
+class ErrorBody(BaseModel):
+    codigo: str
+    mensaje: str
+    detalles: list[ErrorDetail] | None = None
+
+
+class ErrorEnvelope(BaseModel):
+    error: ErrorBody
+
+
 class BoardCreate(BaseModel):
     nombre: str = Field(min_length=1, max_length=80)
     descripcion: str = Field(default="", max_length=500)

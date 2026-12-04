@@ -7,5 +7,9 @@ __pycache__/
 biblioteca.db
 *.db
 *.db-journal
+proyecto_integrador/proyecto.db
+proyecto_integrador/.venv/
+proyecto_integrador/.pytest_cache/
+proyecto_integrador/**/__pycache__/
 reportes.log
 .DS_Store

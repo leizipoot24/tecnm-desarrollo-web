@@ -39,15 +39,16 @@
 ## Hito 4 · SPA, Docker y demo
 
 - **Construcción:** SPA en `frontend/` con HTML, CSS y JavaScript vanilla (sin frameworks ni build tools) servida por FastAPI en `GET /`; Dockerfile con `python:3.11-slim` fijo, dependencias antes que el código y usuario sin privilegios; `.dockerignore` para excluir `.env`, `.venv` y bases de datos; suite E2E en `tests/test_hito4.py`.
-- **Decisión:** el token vive en `sessionStorage`, no en `localStorage`, porque se borra al cerrar el navegador y reduce el riesgo ante un XSS. La SPA se sirve desde el mismo proceso de la API para evitar CORS en el flujo principal.
+- **Decisión:** el token vive en `sessionStorage`, no en `localStorage`, para limitar su persistencia y borrarlo al cerrar la pestaña. Esto no protege contra XSS; por eso los datos ingresados por usuarios se insertan con `textContent` en vez de HTML. La SPA se sirve desde el mismo proceso de la API para evitar CORS en el flujo principal.
 - **Alternativa descartada:** usar React/Vue con build tools (lo prohíbe la guía) y guardar el token en `localStorage` sin explicar el riesgo.
 - **Trade-off:** sin framework hay más código manual para manejar el DOM, pero el entregable se explica y se ejecuta de punta a punta con `fetch`.
 
 ### Verificación local
 
-- Ejecutado el 4 de diciembre de 2026: `python -m pytest -q` → **33 pruebas aprobadas** (30 previas + 3 del Hito 4).
-- Flujo E2E contra el servidor real (`uvicorn`, puerto 8000): los 7 pasos en verde → registro 201, login 200, crear principal 201, crear hijo 201, listar 200, eliminar 204, sin token 401 y recurso ajeno 403.
+- Ejecutado el 4 de diciembre de 2026: `python -m pytest -q` → **34 pruebas aprobadas** (8 del Hito 1, 10 del Hito 2, 13 del Hito 3 y 3 del Hito 4).
+- Flujo integrado con FastAPI `TestClient`: los 7 pasos en verde → registro 201, login 200, crear principal 201, crear hijo 201, listar 200, eliminar 204, sin token 401 y recurso ajeno 403. No es una prueba de navegador ni contra un proceso Uvicorn real.
 - `/`, `/health` y `/docs` responden 200 con la SPA servida en la raíz.
+- `v1.0-final` no se ha creado: faltan verificar Docker y guardar evidencia de la demo final.
 - `alembic upgrade head` aplicado antes de arrancar: sin él la API responde `500 no such table` (error detectado y documentado en el README).
 
 ### Problema de despliegue resolví
@@ -56,7 +57,7 @@ La base SQLite nacía vacía y la API fallaba con `500 no such table: usuarios` 
 
 ### Qué aprendí al integrar el frontend
 
-Aprendí a traducir un contrato HTTP en una interfaz: leer el `detail` de los errores 401/403/422 y mostrarlo comprensible, actualizar listas con `fetch` sin recargar la página, y manejar el estado de sesión (token y usuario) de forma que un 401 regrese al login en lugar de dejar la pantalla congelada.
+Aprendí a traducir un contrato HTTP en una interfaz: leer `error.mensaje` y `error.detalles` en las respuestas 401/403/422 y mostrarlos de forma comprensible, actualizar listas con `fetch` sin recargar la página, y manejar el estado de sesión (token y usuario) de forma que un 401 regrese al login en lugar de dejar la pantalla congelada.
 
 ### Qué haría con una semana más (sin implementarlo)
 
@@ -69,3 +70,4 @@ Aprendí a traducir un contrato HTTP en una interfaz: leer el `detail` de los er
 | Hitos | Consulta | Qué se usó | Qué debe verificar el equipo |
 | --- | --- | --- | --- |
 | 1–3 | Apoyo para estructurar implementación y documentación conforme a la guía | Borrador de API, capas, migración y textos | Instalar, ejecutar y revisar las pruebas y explicar las decisiones antes de entregar |
+| 1–4 | Revisión técnica del proyecto y corrección de brechas verificables | Sobre uniforme de errores, inyección del servicio/repositorio, prueba real de rollback, protección de clave de producción y correcciones documentales | El equipo debe revisar, comprender y poder explicar cada cambio antes de defenderlo |

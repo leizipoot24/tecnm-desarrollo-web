@@ -22,7 +22,9 @@ def test_wrong_password_is_401(client):
 
 
 def test_missing_token_is_401(client):
-    assert client.get("/api/tableros").status_code == 401
+    response = client.get("/api/tableros")
+    assert response.status_code == 401
+    assert response.json()["error"]["codigo"] == "no_autorizado"
 
 
 def test_invalid_token_is_401(client):
@@ -40,7 +42,9 @@ def test_foreign_board_is_forbidden(client):
     owner = {"Authorization": f"Bearer {login('dueno')}"}
     stranger = {"Authorization": f"Bearer {login('visitante')}"}
     board = client.post("/api/tableros", headers=owner, json={"nombre": "Privado"}).json()
-    assert client.get(f"/api/tableros/{board['id']}/tareas", headers=stranger).status_code == 403
+    response = client.get(f"/api/tableros/{board['id']}/tareas", headers=stranger)
+    assert response.status_code == 403
+    assert response.json()["error"]["codigo"] == "prohibido"
 
 
 def test_owner_can_delete_task(client, auth):
@@ -49,6 +53,21 @@ def test_owner_can_delete_task(client, auth):
     assert client.delete(f"/api/tareas/{task['id']}", headers=auth).status_code == 204
 
 
-def test_openapi_lists_auth_routes(client):
-    paths = client.get("/openapi.json").json()["paths"]
-    assert "/api/registro" in paths and "/api/token" in paths
+def test_admin_can_list_all_users_boards(client, auth, db_session):
+    from src.models import User
+
+    own = client.post("/api/tableros", headers=auth, json={"nombre": "Propio"})
+    assert own.status_code == 201
+    client.post("/api/registro", json={"usuario": "otro", "password": "ClaveSegura123"})
+    other_token = client.post("/api/token", json={"usuario": "otro", "password": "ClaveSegura123"}).json()["access_token"]
+    other_auth = {"Authorization": f"Bearer {other_token}"}
+    other = client.post("/api/tableros", headers=other_auth, json={"nombre": "Ajeno"})
+    assert other.status_code == 201
+
+    admin = db_session.query(User).filter_by(usuario="ana").one()
+    admin.rol = "admin"
+    db_session.commit()
+
+    response = client.get("/api/tableros", headers=auth)
+    assert response.status_code == 200
+    assert {board["nombre"] for board in response.json()} == {"Propio", "Ajeno"}

@@ -16,11 +16,25 @@ def test_invalid_task_enum_is_422(client, auth):
     assert client.post(f"/api/tableros/{board['id']}/tareas", headers=auth, json={"titulo": "X", "estado": "otro"}).status_code == 422
 
 
-def test_delete_task_is_atomic_and_removed(client, auth):
-    board = client.post("/api/tableros", headers=auth, json={"nombre": "Curso"}).json()
-    task = client.post(f"/api/tableros/{board['id']}/tareas", headers=auth, json={"titulo": "X"}).json()
-    client.delete(f"/api/tareas/{task['id']}", headers=auth)
-    assert client.get(f"/api/tareas/{task['id']}", headers=auth).status_code == 404
+def test_composite_task_create_rolls_back_if_constraint_fails(client, auth, db_session):
+    import pytest
+    from sqlalchemy import func, select
+    from sqlalchemy.exc import IntegrityError
+
+    from src.models import Board, Task
+    from src.services.data import DataService
+
+    board_data = client.post("/api/tableros", headers=auth, json={"nombre": "Curso"}).json()
+    board = db_session.get(Board, board_data["id"])
+    with pytest.raises(IntegrityError):
+        DataService(db_session).create_task(
+            board,
+            {"titulo": "Inválida", "estado": "estado_invalido", "prioridad": "media", "fecha_limite": None},
+        )
+
+    db_session.expire_all()
+    assert db_session.scalar(select(func.count()).select_from(Task)) == 0
+    assert db_session.get(Board, board_data["id"]).tareas_count == 0
 
 
 def test_task_and_board_counter_change_together(client, auth):
@@ -77,5 +91,17 @@ def test_user_cannot_delete_foreign_task(client):
 def test_cors_preflight_contains_methods(client):
     response = client.options("/api/tableros", headers={"Origin": "http://localhost:8000", "Access-Control-Request-Method": "POST"})
     assert "POST" in response.headers.get("access-control-allow-methods", "")
+
+
+def test_production_settings_reject_the_default_secret():
+    import pytest
+    from pydantic import ValidationError
+
+    from src.core.config import Settings
+
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, entorno="production")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, entorno="production", secret_key="replace-this-with-a-long-random-secret")
 
 

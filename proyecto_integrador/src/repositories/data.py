@@ -17,6 +17,23 @@ class DataRepository:
         self.db.flush()
         return user
 
+    def add_board(self, name: str, description: str, user_id: int):
+        board = Board(nombre=name, descripcion=description, usuario_id=user_id)
+        self.db.add(board)
+        self.db.flush()
+        return board
+
+    def add_task(self, board: Board, data: dict):
+        task = Task(tablero_id=board.id, **data)
+        board.tareas_count += 1
+        self.db.add(task)
+        self.db.flush()
+        return task
+
+    def delete_task(self, board: Board, task: Task):
+        board.tareas_count = max(0, board.tareas_count - 1)
+        self.db.delete(task)
+
     def boards(self, user_id: int | None):
         query = select(Board).order_by(Board.id)
         if user_id is not None:

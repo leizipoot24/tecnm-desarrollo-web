@@ -60,14 +60,16 @@ async function api(ruta, opciones = {}) {
   }
 
   if (!respuesta.ok) {
-    const detalle = data && data.detail;
+    const error = data && data.error;
+    const detalle = error ? error.mensaje : data && data.detail;
     let mensaje;
     if (respuesta.status === 403) {
       mensaje = "403 · No tienes permiso para acceder a ese recurso.";
     } else if (respuesta.status === 422) {
-      mensaje = "422 · Datos no válidos: " + (Array.isArray(detalle)
-        ? detalle.map((e) => `${(e.loc || []).slice(1).join(".")} ${e.msg}`).join("; ")
-        : detalle || "revisa el formulario.");
+      const campos = error && Array.isArray(error.detalles)
+        ? error.detalles.map((e) => `${e.campo} ${e.mensaje}`).join("; ")
+        : "";
+      mensaje = "422 · Datos no válidos: " + (campos || detalle || "revisa el formulario.");
     } else if (respuesta.status === 409) {
       mensaje = "409 · " + (detalle || "El usuario ya existe.");
     } else if (respuesta.status === 404) {

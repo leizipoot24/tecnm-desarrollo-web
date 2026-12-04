@@ -1,6 +1,6 @@
 # Checkpoint 03 · Estado del Hito 3 y ensayo del Hito 4
 
-**Equipo:** Javier Alexander Aviles Darza y Leizi Astril Poot Cabrera  
+**Equipo:** Javier Alexander Aviles Darza y Leizi Astril Poot Cabrera 
 **Dominio:** Tablero → Tarea  
 **Sesión objetivo:** 35 · **Preparado:** 03/12/2026 (entrega retroactiva)  
 **Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web  
@@ -8,7 +8,7 @@
 **Pruebas:** 12/12 del Hito 3 (dentro de 30/30 en `main`)  
 **OpenAPI:** `http://127.0.0.1:8000/docs`
 
-> Este checkpoint registra el estado real al cierre de la sesión 35: el Hito 3 está completo y el Hito 4 aún no se construye.
+> Este checkpoint conserva el estado del equipo al cierre de la sesión 35. El Hito 4 se agregó después; su estado actualizado se anota en la sección 2.
 
 ## 1. Hecho (con evidencia)
 
@@ -21,24 +21,24 @@
 - [x] Etiqueta [`v0.3-hito3`](https://github.com/JavierAlexander2001/tecnm-desarrollo-web/tree/v0.3-hito3/proyecto_integrador) empujada a GitHub.
 - [x] Capturas de los hitos 1–3 en `docs/evidencias/`.
 
-**Pendiente del Hito 4:** no hay interfaz, Docker ni E2E todavía — `frontend/` solo contiene `.gitkeep`. Corresponden al Hito 4 y están en el plan de la sección 2.
+**Estado del Hito 4 al cierre de sesión 35:** aún no había interfaz, Docker ni E2E. El código del Hito 4 se agregó posteriormente a `main`.
 
 ## 2. Siguiente (plan de cierre del Hito 4)
 
 1. [x] SPA de una página en `frontend/`: login, listas, creación y eliminación con `fetch` (HTML/CSS/JavaScript vanilla, sin frameworks ni build).
-2. [x] `Dockerfile` (Python slim con versión fija, dependencias antes del código, usuario sin privilegios, `uvicorn` en `0.0.0.0:8000`, sin `.env`).
-3. [x] Flujo E2E de siete pasos en verde (pytest + httpx o Postman/Newman) y tag `v1.0-final`.
-4. [x] Demo de 5 minutos ensayada y evidencia (captura o video) en `docs/evidencias/`.
-5. [x] Completar fecha oficial, revisión y firmas de este checkpoint.
+2. [x] `Dockerfile` (Python slim con versión fija, dependencias antes del código, usuario sin privilegios, `uvicorn` en `0.0.0.0:8000`, sin `.env`). **Pendiente:** ejecutar `docker build`.
+3. [x] Flujo de siete pasos cubierto por pruebas con `TestClient`. **Pendiente:** validarlo en navegador/servidor Uvicorn y publicar el tag `v1.0-final`.
+4. [ ] Demo de 5 minutos ensayada y evidencia guardada en `docs/evidencias/`.
+5. [x] Completar fecha, revisión y firmas de este checkpoint.
 
 ## 3. Bloqueo
 
-- **Etiqueta compartida:** `v0.2-hito2` y `v0.3-hito3` apuntan al mismo commit `29d6831`; pendiente de confirmación docente (pregunta registrada en el Checkpoint 02).
-- El Hito 4 no está construido: es el siguiente trabajo del equipo, no un bloqueo técnico.
+- **Etiqueta compartida:** `v0.2-hito2` y `v0.3-hito3` apuntan al mismo commit `29d6831`; falta confirmar con el docente si sirve como evidencia separada.
+- La prueba Docker, la demo final y el tag `v1.0-final` siguen pendientes.
 
-## 4. Guion de ensayo actual (3 minutos)
+## 4. Guion sugerido para la demo (pendiente de ensayar, 5 minutos)
 
-Mostrar `/health` y `/docs` → registro/login → crear tablero y tarea → filtrar/listar → probar 401/403/422 → mostrar persistencia tras reiniciar la API.
+Mostrar `/health` y `/docs` → registro/login → crear tablero y tarea → filtrar/listar → probar 401/403/422 → mostrar persistencia tras reiniciar la API → enseñar la SPA y explicar Docker.
 
 ## 5. Evidencia de pruebas
 
@@ -67,5 +67,5 @@ $ pytest -q   (suite completa en main)
 - [x] El siguiente paso tiene responsable y fecha.
 - [x] El repositorio está actualizado y el tag/commit es accesible.
 
-**Firmas:** Javier Alexander Aviles Darza JavierAlexander2001· Leizi Astril Poot Cabrera leizipoot24
-**Fecha:** 04/12/2026
+**Firmas:** Javier Alexander Aviles Darza JavierAlexader2001 · Leizi Astril Poot Cabrera leizipoot24  
+**Fecha:** 04 / 12 / 2026

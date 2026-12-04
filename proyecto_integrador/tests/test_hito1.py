@@ -7,7 +7,10 @@ def test_create_board(client, auth):
 
 
 def test_reject_invalid_board(client, auth):
-    assert client.post("/api/tableros", headers=auth, json={"nombre": ""}).status_code == 422
+    response = client.post("/api/tableros", headers=auth, json={"nombre": ""})
+    assert response.status_code == 422
+    assert response.json()["error"]["codigo"] == "validacion_error"
+    assert response.json()["error"]["detalles"]
 
 
 def test_list_boards(client, auth):
@@ -21,7 +24,9 @@ def test_create_task(client, auth):
 
 
 def test_missing_board_returns_404(client, auth):
-    assert client.post("/api/tableros/999/tareas", headers=auth, json={"titulo": "Leer"}).status_code == 404
+    response = client.post("/api/tableros/999/tareas", headers=auth, json={"titulo": "Leer"})
+    assert response.status_code == 404
+    assert response.json()["error"]["codigo"] == "no_encontrado"
 
 
 def test_delete_then_missing_task(client, auth):
@@ -31,5 +36,12 @@ def test_delete_then_missing_task(client, auth):
     assert client.get(f"/api/tareas/{task['id']}", headers=auth).status_code == 404
 
 
-def test_unsupported_method(client, auth):
-    assert client.patch("/api/tableros", headers=auth).status_code == 405
+def test_openapi_and_unsupported_method(client, auth):
+    schema = client.get("/openapi.json").json()
+    paths = schema["paths"]
+    assert "/api/registro" in paths and "/api/token" in paths
+    response_schema = paths["/api/tableros"]["post"]["responses"]["422"]["content"]["application/json"]["schema"]
+    assert response_schema["$ref"].endswith("/ErrorEnvelope")
+    response = client.patch("/api/tableros", headers=auth)
+    assert response.status_code == 405
+    assert response.json()["error"]["codigo"] == "metodo_no_permitido"

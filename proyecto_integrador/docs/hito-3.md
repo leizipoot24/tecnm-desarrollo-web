@@ -83,7 +83,7 @@ tareas
 - [ ] La operación compuesta usa transacción y hace rollback si falla.
 - [ ] Una búsqueda con `' OR '1'='1` no devuelve toda la tabla.
 - [ ] CORS permite el origen de la SPA y rechaza otro.
-- [ ] Las **doce pruebas** quedan en verde.
+- [ ] Las **doce pruebas requeridas** quedan en verde. La suite actual agrega además una prueba para rechazar claves secretas de ejemplo en producción.
 - [ ] Tag `v0.3-hito3` creado.
 
 ## 4. Las doce pruebas
