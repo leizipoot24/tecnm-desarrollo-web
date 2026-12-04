@@ -1,6 +1,6 @@
 # Checkpoint 01 · Cierre del Hito 1
 
-**Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz  
+**Equipo:** Javier Alexander Aviles Darza y Leizi Astril Poot Cabrera  
 **Dominio:** Tablero → Tarea  
 **Sesión objetivo:** 15 · **Preparado:** 03/12/2026 (entrega retroactiva)  
 **Cierre del Hito 1:** viernes 04/12/2026, 23:59 (indicación del docente)  
