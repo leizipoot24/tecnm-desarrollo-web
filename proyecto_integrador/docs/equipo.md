@@ -4,7 +4,7 @@
 **Curso:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Dominio:** Tablero → Tarea
 **Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web/tree/main/proyecto_integrador
-**Fecha del acuerdo:** [completar por el equipo]
+**Fecha del acuerdo:** 4 de diciembre de 2026
 
 > Este acuerdo se firma antes del Hito 1 y se conserva en `docs/equipo.md`.
 
@@ -12,11 +12,11 @@
 
 ## 📋 Pendientes antes del cierre del viernes 04/12/2026, 23:59
 
-- [ ] **Fecha del acuerdo** (encabezado) y **reparto por hito** (sección 5).
-- [ ] **Correos / Teams** de ambos integrantes (sección 1).
-- [ ] **Canal, reuniones y registro de acuerdos** (sección 2).
+- [x] **Fecha del acuerdo** (encabezado) y **reparto por hito** (sección 5).
+- [ ] **Correos / Teams** de ambos integrantes (sección 1) — falta el de Javier.
+- [x] **Canal, reuniones y registro de acuerdos** (sección 2).
 - [ ] **Evaluación de pares del Hito 2** (sección 7).
-- [ ] **Firmas** de ambos integrantes (sección 8).
+- [ ] **Firmas** de ambos integrantes (sección 8) — falta la de Javier.
 
 ---
 
@@ -24,17 +24,17 @@
 
 | Integrante | Rol principal | Rol secundario | Correo / Teams |
 | :--- | :--- | :--- | :--- |
-| Javier Alexander Aviles Darza | Backend y datos | Pruebas / documentación | [completar] |
-| Leszi Astril Cabrera Tuz | Frontend y calidad | Backend / integración | [completar] |
+| Javier Alexander Aviles Darza | Backend y datos | Pruebas / documentación | [completar por Javier] |
+| Leszi Astril Cabrera Tuz | Frontend y calidad | Backend / integración | l23531123@cancun.tecnm.mx |
 
 **Regla:** ambos deben poder explicar todo el proyecto. El rol secundario existe para evitar dependencias de una sola persona.
 
 ## 2. Comunicación
 
-- **Canal principal:** [Teams / WhatsApp / Discord]
-- **Tiempo de respuesta esperado:** [por ejemplo, menos de 24 horas en días hábiles]
-- **Reuniones:** [día y hora, duración]
-- **Registro de acuerdos:** [dónde se anotan: canal, issues, `docs/decisiones.md`]
+- **Canal principal:** WhatsApp
+- **Tiempo de respuesta esperado:** menos de 24 horas en días hábiles
+- **Reuniones:** antes de cada checkpoint del proyecto
+- **Registro de acuerdos:** `docs/decisiones.md`
 
 ## 3. Trabajo en Git
 
@@ -59,10 +59,10 @@ Un cambio está terminado cuando:
 
 | Hito | Responsable A | Responsable B | Apoyo mutuo |
 | :--- | :--- | :--- | :--- |
-| 1. Mock API | [ ] | [ ] | [ ] |
-| 2. Auth y capas | [ ] | [ ] | [ ] |
-| 3. Persistencia y OWASP | [ ] | [ ] | [ ] |
-| 4. SPA y demo | [ ] | [ ] | [ ] |
+| 1. Mock API | Javier (backend) | Leszi (calidad) | Revisión cruzada de pruebas |
+| 2. Auth y capas | Javier (backend) | Leszi (frontend) | Revisión de autorización |
+| 3. Persistencia y OWASP | Javier (backend) | Leszi (calidad) | Revisión de controles y docs |
+| 4. SPA y demo | Javier (backend) | Leszi (frontend) | Integración y evidencias |
 
 Cada persona debe tener al menos **un commit significativo por hito**, aunque el reparto no sea 50/50.
 
@@ -96,4 +96,4 @@ La evaluación de pares es insumo para el factor individual; no se publica.
 - [ ] Aceptamos la política de IA y autoría.
 - [ ] Aceptamos el proceso de conflictos y la evaluación individual.
 
-**Firmas:** [Nombre 1] · [Nombre 2]
+**Firmas:** Leszi Astril Cabrera Tuz (4/dic/2026) · [pendiente: Javier Alexander Aviles Darza]

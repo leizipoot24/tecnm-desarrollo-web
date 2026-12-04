@@ -88,6 +88,6 @@ Actualizado el 3 de diciembre de 2026:
 - **Migración:** `alembic upgrade head` y `alembic downgrade base` terminaron con código 0 el 03/12/2026.
 - **Etiquetas:** existen `v0.1-hito1`, `v0.2-hito2` y `v0.3-hito3`; `v0.2` y `v0.3` apuntan al mismo commit acumulado (`29d6831`) y `v0.1` está en una línea histórica anterior — pendiente de confirmación del docente.
 - **Checkpoints:** `docs/checkpoint-01.md`, `checkpoint-02.md` y `checkpoint-03.md` completados el 03/12/2026 con evidencia reproducible; faltan fecha oficial, revisión y firmas del equipo.
-- **Pendientes:** datos de contacto y reparto en `docs/equipo.md`, firmas de los checkpoints y evidencia de demo del Hito 4 (SPA, Docker y E2E aún no construidos).
+- **Pendientes:** correo de Javier en `docs/equipo.md`, firmas de los checkpoints y evidencia de demo del Hito 4 (SPA, Docker y E2E aún no construidos).
 
 Las páginas `docs/hito-*.md` y `docs/rubrica.md` son la guía de evaluación, no registros de aceptación docente.
