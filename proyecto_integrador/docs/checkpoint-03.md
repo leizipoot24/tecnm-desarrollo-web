@@ -27,7 +27,7 @@
 
 1. [x] SPA de una página en `frontend/`: login, listas, creación y eliminación con `fetch` (HTML/CSS/JavaScript vanilla, sin frameworks ni build).
 2. [x] `Dockerfile` (Python slim con versión fija, dependencias antes del código, usuario sin privilegios, `uvicorn` en `0.0.0.0:8000`, sin `.env`). **Pendiente:** ejecutar `docker build`.
-3. [x] Flujo de siete pasos cubierto por pruebas con `TestClient`. **Pendiente:** validarlo en navegador/servidor Uvicorn y publicar el tag `v1.0-final`.
+3. [x] Flujo de siete pasos validado en navegador contra Uvicorn (04/12/2026) y tag `v1.0-final` publicado.
 4. [ ] Demo de 5 minutos ensayada y evidencia guardada en `docs/evidencias/`.
 5. [x] Completar fecha, revisión y firmas de este checkpoint.
 

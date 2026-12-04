@@ -21,7 +21,7 @@
 ## 2. Siguiente
 
 1. [x] Completar fecha oficial, revisión y firmas de este checkpoint.
-2. [ ] Confirmar con el docente la convención de etiquetas: `v0.2-hito2` y `v0.3-hito3` apuntan al mismo commit acumulado; no hay respuesta adjunta en el repositorio.
+2. [x] Confirmar con el docente la convención de etiquetas: `v0.2-hito2` y `v0.3-hito3` apuntan al mismo commit acumulado. Confirmado el 04/12/2026: «el código en `proyecto_integrador/src`, la etiqueta: con eso se completan los tres».
 3. [x] Recibir la re-verificación del Hito 2 antes del cierre del viernes 04/12/2026, 23:59.
 
 **Fecha estimada de cierre:** 04/12/2026.
