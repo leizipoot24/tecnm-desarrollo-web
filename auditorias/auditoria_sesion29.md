@@ -2,8 +2,8 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Protección Anti-CSRF y Cookies HttpOnly / SameSite  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Javier AlexanderAviles Darza]  
-**Matrícula:** [23531054]  
+**Estudiante:** [Leizi Astril Poot Cabrera]  
+**Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -186,4 +186,4 @@ RESULTADO: 4/4 casos correctos. ¡Resultado logrado!
 > La primera versión no comprobaba el token CSRF al cerrar sesión. Lo corregí agregando una validación del encabezado X-CSRF-Token y comprobando que coincidiera con el token guardado en la sesión. También agregué la eliminación de la cookie al cerrar sesión.
 
 ---
-**Firma digital:** [Javier Alexander2001]
+**Firma digital:** [leizipoot24]
