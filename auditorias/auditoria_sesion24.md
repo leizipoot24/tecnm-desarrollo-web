@@ -2,8 +2,8 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Migraciones de Base de Datos con Alembic / Phinx  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Javier Alexander Aviles Darza]  
-**Matrícula:** [23531054]  
+**Estudiante:** [Leizi astril Poot Cabrera]  
+**Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -184,4 +184,4 @@ RESULTADO: 1/1 comprobaciones correctas. ¡Resultado logrado!
 > En esta actividad no se trabajó con códigos de estado HTTP porque el objetivo fue realizar migraciones de bases de datos. Durante la revisión comprobé que Alembic tuviera configurados los metadatos del modelo y que la migración pudiera crear y eliminar correctamente la tabla libros.
 
 ---
-**Firma digital:** [Javier Alexander2001]
+**Firma digital:** [leizipoot24]
