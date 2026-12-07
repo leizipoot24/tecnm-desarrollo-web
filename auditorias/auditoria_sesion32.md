@@ -2,8 +2,8 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Despliegue en la Nube (Render / Codespaces) y Env Vars  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Javier Alexander Aviles Darza]  
-**Matrícula:** [23531054]  
+**Estudiante:** [Leizi astril Poot Cabrera]  
+**Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -162,4 +162,4 @@ RESULTADO: 2/2 comprobaciones correctas. ¡Resultado logrado!
 > La primera revisión detectó que no existía el archivo .env.example, aunque el código de la aplicación ya funcionaba. Lo solucioné creando el archivo en Google Colab y comprobando que estuviera en la carpeta correcta. También revisé que la ruta /api/config no mostrara información confidencial.
 
 ---
-**Firma digital:** [Javier Alexander2001]
+**Firma digital:** [leizipoot24]
