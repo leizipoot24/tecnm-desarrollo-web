@@ -2,8 +2,8 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Contenedorización Básica con Docker y Dockerfiles  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Javier Alexander Aviles Darza]  
-**Matrícula:** [23531054]  
+**Estudiante:** [Leizi Astril Poot Cabrera]  
+**Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -136,4 +136,4 @@ RESULTADO: 4/4 comprobaciones correctas. ¡Resultado logrado!
 > La parte más importante fue evitar que el contenedor se ejecutara como administrador. Para corregirlo agregué la creación del usuario appuser y la instrucción USER appuser. También configuré .dockerignore para excluir el archivo .env y otros archivos innecesarios.
 
 ---
-**Firma digital:** [Javier Alexander2001]
+**Firma digital:** [leizipoot24]
