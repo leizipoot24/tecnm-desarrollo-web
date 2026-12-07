@@ -2,7 +2,7 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Transacciones ACID, Aislamiento y Rollback  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Leizi Astril ]  
+**Estudiante:** [Leizi Astril Poot Cabrera]  
 **Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
