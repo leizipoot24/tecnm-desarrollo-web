@@ -2,8 +2,8 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Blindaje Web: Cross-Origin Resource Sharing (CORS)  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Javier Alexander Aviles Darza]  
-**Matrícula:** [23531054]  
+**Estudiante:** [Leizi Astril Poot Cabrera]  
+**Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -133,4 +133,4 @@ RESULTADO: 1/1 comprobaciones correctas. ¡Resultado logrado!
 > La primera versión no tenía configurado el middleware CORS, por lo que no cumplía con los requisitos de seguridad. Lo corregí utilizando CORSMiddleware y configurando los orígenes, métodos y encabezados permitidos. También comprobé que un origen desconocido no recibiera el permiso CORS
 
 ---
-**Firma digital:** [Javier Alexander2001]
+**Firma digital:** [leizipoot24]
