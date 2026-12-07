@@ -2,8 +2,8 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Transacciones ACID, Aislamiento y Rollback  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Javier Alexander Aviles Darza]  
-**Matrícula:** [23531054]  
+**Estudiante:** [Leizi Astril ]  
+**Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -224,4 +224,4 @@ RESULTADO: 1/1 comprobaciones correctas. ¡Resultado logrado!
 > Al principio, el problema fue asegurar que el segundo préstamo no se registrara cuando ya no había ejemplares. Lo solucioné validando el stock antes de guardar el préstamo y utilizando rollback para cancelar la operación cuando no hay disponibilidad. Así se evita que el stock quede negativo.
 
 ---
-**Firma digital:** [Javier Alexander2001]
+**Firma digital:** [leizipoot24]
