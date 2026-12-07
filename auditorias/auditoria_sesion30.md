@@ -2,8 +2,8 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Hito 3: API Persistente con ORM, Migraciones y Blindaje OWASP  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Javier Alexander Aviles Darza]  
-**Matrícula:** [23531054]  
+**Estudiante:** [Leizi Astril Poot Cabrera]  
+**Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -221,4 +221,4 @@ RESULTADO: 2/2 comprobaciones correctas. ¡Resultado logrado!
 > La primera implementación necesitaba asegurar que las búsquedas no ejecutaran instrucciones SQL no deseadas. Lo corregí utilizando consultas parametrizadas con signos de interrogación (?) para separar los datos ingresados de las instrucciones SQL. También comprobé que CORS permitiera el origen indicado y que el healthcheck respondiera correctamente.
 
 ---
-**Firma digital:** [Javier Alexander2001]
+**Firma digital:** [leizipoot24]
