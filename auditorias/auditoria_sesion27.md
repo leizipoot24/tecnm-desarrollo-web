@@ -3,7 +3,7 @@
 **Tema:** Blindaje OWASP: Prevención Total de SQL Injection (SQLi)  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
 **Estudiante:** [Javier Alexander Aviles Darza]  
-**Matrícula:** [23531054]  
+**Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -180,4 +180,4 @@ RESULTADO: 1/1 comprobaciones correctas. ¡Resultado logrado!
 > La principal situación que debía prevenir era que una consulta mal construida permitiera ejecutar instrucciones SQL mediante los datos ingresados por el usuario. La solución fue utilizar consultas parametrizadas con el marcador ?, evitando concatenar directamente el texto recibido. El verificador confirmó que el payload de inyección no devolvía todos los registros y que las rutas seguían funcionando correctamente.
 
 ---
-**Firma digital:** [Javier Alexander2001]
+**Firma digital:** [leizipoot24]
