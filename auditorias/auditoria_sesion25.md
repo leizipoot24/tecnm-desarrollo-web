@@ -2,8 +2,8 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Consultas Complejas, Joins y Carga Ansiosa (Eager Loading)  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Javier Alexander Aviles Darza]  
-**Matrícula:** [23531054]  
+**Estudiante:** [Leizi Astril Poot Cabrera]  
+**Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -262,4 +262,4 @@ RESULTADO: 1/1 comprobaciones correctas. ¡Resultado logrado!
 > La IA no tomó en cuenta que el verificador ejecutaba la aplicación sin iniciar el evento startup, por lo que las tablas de la base de datos no se creaban y aparecía el error HTTP 500. Lo corregí inicializando la base de datos directamente al importar app.py. Después del cambio, las tres pruebas HTTP se completaron correctamente.
 
 ---
-**Firma digital:** [Javier Alexander2001]
+**Firma digital:** [leizipoot24]
