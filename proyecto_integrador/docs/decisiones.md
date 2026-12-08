@@ -53,7 +53,7 @@
 
 ### Problema de despliegue resolví
 
-La base SQLite nacía vacía y la API fallaba con `500 no such table: usuarios` porque las tablas las crea Alembic, no el arranque de la aplicación. Se resolvió ejecutando `alembic upgrade head` antes de `uvicorn` y dejando ese paso explícito en el README; además, `Dockerfile` y `.env.example` fijan `DATABASE_URL` para que el contenedor cree su propia base.
+La base SQLite nacía vacía y la API fallaba con `500 no such table: usuarios` porque las tablas las crea Alembic, no el arranque de la aplicación. Se resolvió ejecutando `alembic upgrade head` antes de `uvicorn` y dejando ese paso explícito en el README; además, `Dockerfile` y `.env.example` fijan `DATABASE_URL` para que el contenedor cree su propia base. Como un `docker run` sin pasos extra volvería al mismo error, el `CMD` del contenedor ahora aplica `alembic upgrade head` antes de arrancar Uvicorn.
 
 ### Qué aprendí al integrar el frontend
 

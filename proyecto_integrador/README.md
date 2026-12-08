@@ -59,7 +59,7 @@ docker build -t proyecto .
 docker run --rm -p 8000:8000 --env-file .env proyecto
 ```
 
-Luego abre <http://127.0.0.1:8000/>. La imagen usa `python:3.11-slim` fijo, instala dependencias antes de copiar el código, corre como usuario `appuser` (no root) y **no incluye `.env`** (excluido en `.dockerignore`).
+Luego abre <http://127.0.0.1:8000/>. Al arrancar el contenedor ejecuta `alembic upgrade head` y después Uvicorn, así que la base queda lista sin pasos extra. La imagen usa `python:3.11-slim` fijo, instala dependencias antes de copiar el código, corre como usuario `appuser` (no root) y **no incluye `.env`** (excluido en `.dockerignore`).
 
 ## Rutas
 
