@@ -2,8 +2,8 @@
 
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Javier Alexander Aviles Darza]  
-**Matrícula:** [23531054]  
+**Estudiante:** [Leizi Astril Poot Cabrera]  
+**Matrícula:** [23531123]  
 **Track:** [Python/FastAPI | PHP 8+]  
 **Fecha:** [03/12/2026]
 
@@ -93,4 +93,4 @@ Si otro equipo utilizara este código, organizaría mejor las funciones para fac
 - **Presentación:** https://ijmarquezl.github.io/tecnm-desarrollo-web/presentaciones/sesion35.html
 
 ---
-**Firma digital:** [Usuario de GitHub]
+**Firma digital:** [leizipoot24]
