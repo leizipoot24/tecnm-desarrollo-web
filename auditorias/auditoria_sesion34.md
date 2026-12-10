@@ -2,8 +2,8 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Integración Frontend: Fetch API y JavaScript Asíncrono  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Javier Alexander Aviles Darza]  
-**Matrícula:** [23531054]  
+**Estudiante:** [Leizi Astril Poot Cabrera]  
+**Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -151,4 +151,4 @@ RESULTADO: 2/2 comprobaciones correctas. ¡Resultado logrado!
 > Durante la revisión se comprobó que el cliente validara las respuestas HTTP antes de procesar los datos. También se verificó que enviara el token de autenticación y que utilizara JSON.stringify para las peticiones POST. Se agregó un bloque try/catch para controlar los errores y mostrar un mensaje cuando no se puedan cargar los libros.
 
 ---
-**Firma digital:** [Javier Alexander2001]
+**Firma digital:** [leizipoot24]
