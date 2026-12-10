@@ -2,8 +2,8 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Servidores ASGI / WSGI en Producción (Uvicorn / Nginx)  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Javier Alexander Aviles Darza]  
-**Matrícula:** [23531054]  
+**Estudiante:** [Leizi Astril Poot Cabrera]  
+**Matrícula:** [23531123]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -125,4 +125,4 @@ RESULTADO: 1/1 comprobaciones correctas. ¡Resultado logrado!
 > La verificación revisó que Gunicorn utilizara la fórmula correcta para calcular los workers y que Nginx tuviera configurado el proxy, gzip y el límite del cuerpo de las peticiones. También comprobó que el script de arranque utilizara Gunicorn sin --reload. No se detectaron errores en las comprobaciones realizadas.
 
 ---
-**Firma digital:** [Javier Alexander2001]
+**Firma digital:** [leizipoot24]
