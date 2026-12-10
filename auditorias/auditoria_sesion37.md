@@ -2,8 +2,8 @@
 
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** Javier Alexander Aviles Darza  
-**Matrícula:** 23531054  
+**Estudiante:** Leizi Astril Poot Cabrera
+**Matrícula:** 23531123 
 **Track:** Python/FastAPI  
 **Fecha:** 03/12/2026
 
@@ -106,4 +106,4 @@ desde Google Colab mediante Newman.
 
 ---
 
-**Firma digital:** JavierAlexander2001
+**Firma digital:** Leizipoot24
